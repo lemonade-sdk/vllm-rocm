@@ -1,5 +1,23 @@
 # vllm-rocm
 
+> [!WARNING]
+> **This repository is archived and no longer maintained.** Portable vLLM + ROCm tarballs are now built, qualified, and published by AMD in [**ROCm/unified-framework-builds**](https://github.com/ROCm/unified-framework-builds) (UFB). Please use those instead of the releases here.
+>
+> **Where to get the tarballs now:**
+> - **Nightly:** https://rocm.frameworks-nightlies.amd.com/whl-multi-arch-staging/vllm/tarball/
+> - **Stable:** https://rocm.frameworks.amd.com/whl-multi-arch/vllm/tarball/
+>
+> **Why we archived this repository:**
+> - **UFB now produces the tarballs.** At our request ([ROCm/unified-framework-builds#542](https://github.com/ROCm/unified-framework-builds/issues/542)), AMD added tarball packaging and qualification to UFB ([#546](https://github.com/ROCm/unified-framework-builds/pull/546), [#625](https://github.com/ROCm/unified-framework-builds/pull/625)). Each tarball is built right after its vLLM wheel and published next to it on AMD's servers, with a `.sha256` checksum, a `.json` file listing the exact versions inside, and the qualification reports.
+> - **UFB packages the dependencies correctly; this repository did not.** This repository hand-picked the PyTorch and ROCm wheels to pair with each vLLM wheel. UFB installs the exact vLLM wheel it just built together with the exact PyTorch, Triton, and ROCm versions from the build image that produced it, and the build fails if any of them changes during install.
+> - **UFB qualifies every tarball before publishing it.** It runs the Tier 0-2 qualification suite ported from this repository (static checks, GPU smoke test, real inference) on AMD GPUs in a clean container. It also checks that no ROCm or PyTorch library is loaded from outside the tarball. A tarball is published only if every test machine passes.
+> - **Lemonade has switched to the UFB tarballs.** [Lemonade](https://github.com/lemonade-sdk/lemonade) now downloads its vLLM ROCm backend from the stable and nightly locations above ([lemonade-sdk/lemonade#4270](https://github.com/lemonade-sdk/lemonade/pull/4270), [#4387](https://github.com/lemonade-sdk/lemonade/pull/4387)) and no longer uses this repository.
+> - **This repository is stale.** No release has been published here since August 24, 2026.
+>
+> **Note:** UFB does not produce vLLM-Omni tarballs. The `vllm-omni` releases here were the last ones and will not be updated.
+>
+> Existing releases stay available for reference but will not be updated. Please report tarball issues at [ROCm/unified-framework-builds](https://github.com/ROCm/unified-framework-builds/issues).
+
 <a href="https://github.com/lemonade-sdk/vllm-rocm/releases/latest" title="Download the latest release">
   <img src="https://img.shields.io/github/v/release/lemonade-sdk/vllm-rocm?logo=github&logoColor=white" alt="GitHub release (latest by date)" />
 </a>
